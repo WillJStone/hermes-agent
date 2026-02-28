@@ -60,7 +60,14 @@ DEFAULT_CONFIG = {
     "model": "anthropic/claude-opus-4.6",
     "toolsets": ["hermes-cli"],
     "max_turns": 100,
-    
+
+    "provider_routing": {
+        "only": [],
+        "ignore": [],
+        "order": [],
+        "sort": "",
+    },
+
     "terminal": {
         "backend": "local",
         "cwd": ".",  # Use current directory

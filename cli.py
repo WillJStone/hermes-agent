@@ -858,7 +858,14 @@ class HermesCLI:
         self.reasoning_config = _parse_reasoning_config(
             CLI_CONFIG["agent"].get("reasoning_effort", "")
         )
-        
+
+        # OpenRouter provider routing preferences
+        _pr = CLI_CONFIG.get("provider_routing", {})
+        self.providers_allowed = _pr.get("only") or None
+        self.providers_ignored = _pr.get("ignore") or None
+        self.providers_order = _pr.get("order") or None
+        self.provider_sort = _pr.get("sort") or None
+
         # Agent will be initialized on first use
         self.agent: Optional[AIAgent] = None
         self._app = None  # prompt_toolkit Application (set in run())
@@ -987,6 +994,10 @@ class HermesCLI:
                 ephemeral_system_prompt=self.system_prompt if self.system_prompt else None,
                 prefill_messages=self.prefill_messages or None,
                 reasoning_config=self.reasoning_config,
+                providers_allowed=self.providers_allowed,
+                providers_ignored=self.providers_ignored,
+                providers_order=self.providers_order,
+                provider_sort=self.provider_sort,
                 session_id=self.session_id,
                 platform="cli",
                 session_db=self._session_db,

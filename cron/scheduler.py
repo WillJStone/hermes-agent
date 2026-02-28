@@ -177,6 +177,7 @@ def run_job(job: dict) -> tuple[bool, str, str, Optional[str]]:
         api_key = os.getenv("OPENAI_API_KEY") or os.getenv("OPENROUTER_API_KEY", "")
         base_url = os.getenv("OPENAI_BASE_URL") or os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 
+        _cfg = {}
         try:
             import yaml
             _cfg_path = str(_hermes_home / "config.yaml")
@@ -202,11 +203,17 @@ def run_job(job: dict) -> tuple[bool, str, str, Optional[str]]:
         except Exception:
             pass
 
+        _pr = _cfg.get("provider_routing", {})
+
         agent = AIAgent(
             model=model,
             api_key=api_key,
             base_url=base_url,
             quiet_mode=True,
+            providers_allowed=_pr.get("only") or None,
+            providers_ignored=_pr.get("ignore") or None,
+            providers_order=_pr.get("order") or None,
+            provider_sort=_pr.get("sort") or None,
             session_id=f"cron_{job_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         )
         

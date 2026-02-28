@@ -20,6 +20,16 @@ model:
   # api_key: "your-key-here"  # Uncomment to set here instead of .env
   base_url: "https://openrouter.ai/api/v1"
 
+# OpenRouter provider routing (optional)
+# Control which backend provider handles your requests via OpenRouter.
+# See: https://openrouter.ai/docs/features/provider-routing
+#
+# provider_routing:
+#   only: ["Fireworks"]               # ONLY use these providers
+#   ignore: ["DeepInfra"]             # Never use these providers
+#   order: ["Fireworks", "Together"]  # Preferred provider order
+#   sort: ""                          # "price", "throughput", or "latency"
+
 # =============================================================================
 # Terminal Tool Configuration
 # =============================================================================
