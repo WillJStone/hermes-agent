@@ -1661,6 +1661,9 @@ class GatewayRunner:
             except Exception:
                 pass
 
+            from hermes_cli.config import resolve_provider_routing
+            _pr = resolve_provider_routing(model, self._provider_routing)
+
             agent = AIAgent(
                 model=model,
                 api_key=api_key,
@@ -1672,10 +1675,10 @@ class GatewayRunner:
                 ephemeral_system_prompt=combined_ephemeral or None,
                 prefill_messages=self._prefill_messages or None,
                 reasoning_config=self._reasoning_config,
-                providers_allowed=self._provider_routing.get("only") or None,
-                providers_ignored=self._provider_routing.get("ignore") or None,
-                providers_order=self._provider_routing.get("order") or None,
-                provider_sort=self._provider_routing.get("sort") or None,
+                providers_allowed=_pr.get("only") or None,
+                providers_ignored=_pr.get("ignore") or None,
+                providers_order=_pr.get("order") or None,
+                provider_sort=_pr.get("sort") or None,
                 session_id=session_id,
                 tool_progress_callback=progress_callback if tool_progress_enabled else None,
                 platform=platform_key,

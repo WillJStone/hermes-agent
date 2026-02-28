@@ -859,12 +859,8 @@ class HermesCLI:
             CLI_CONFIG["agent"].get("reasoning_effort", "")
         )
 
-        # OpenRouter provider routing preferences
-        _pr = CLI_CONFIG.get("provider_routing", {})
-        self.providers_allowed = _pr.get("only") or None
-        self.providers_ignored = _pr.get("ignore") or None
-        self.providers_order = _pr.get("order") or None
-        self.provider_sort = _pr.get("sort") or None
+        # OpenRouter provider routing preferences (per-model, resolved in _init_agent)
+        self._provider_routing = CLI_CONFIG.get("provider_routing", {})
 
         # Agent will be initialized on first use
         self.agent: Optional[AIAgent] = None
@@ -983,6 +979,9 @@ class HermesCLI:
                 pass
         
         try:
+            from hermes_cli.config import resolve_provider_routing
+            _pr = resolve_provider_routing(self.model, self._provider_routing)
+
             self.agent = AIAgent(
                 model=self.model,
                 api_key=self.api_key,
@@ -994,10 +993,10 @@ class HermesCLI:
                 ephemeral_system_prompt=self.system_prompt if self.system_prompt else None,
                 prefill_messages=self.prefill_messages or None,
                 reasoning_config=self.reasoning_config,
-                providers_allowed=self.providers_allowed,
-                providers_ignored=self.providers_ignored,
-                providers_order=self.providers_order,
-                provider_sort=self.provider_sort,
+                providers_allowed=_pr.get("only") or None,
+                providers_ignored=_pr.get("ignore") or None,
+                providers_order=_pr.get("order") or None,
+                provider_sort=_pr.get("sort") or None,
                 session_id=self.session_id,
                 platform="cli",
                 session_db=self._session_db,

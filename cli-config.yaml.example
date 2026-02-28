@@ -20,15 +20,24 @@ model:
   # api_key: "your-key-here"  # Uncomment to set here instead of .env
   base_url: "https://openrouter.ai/api/v1"
 
-# OpenRouter provider routing (optional)
+# OpenRouter provider routing (optional, per-model)
 # Control which backend provider handles your requests via OpenRouter.
+# Each model can have its own routing rules; "default" is the fallback.
 # See: https://openrouter.ai/docs/features/provider-routing
 #
 # provider_routing:
-#   only: ["Fireworks"]               # ONLY use these providers
-#   ignore: ["DeepInfra"]             # Never use these providers
-#   order: ["Fireworks", "Together"]  # Preferred provider order
-#   sort: ""                          # "price", "throughput", or "latency"
+#   moonshotai/kimi-k2:               # Route kimi-k2 through Fireworks only
+#     only: ["Fireworks"]
+#   anthropic/claude-sonnet-4.6:      # Ignore DeepInfra for Claude Sonnet
+#     ignore: ["DeepInfra"]
+#   default:                          # Fallback for all other models
+#     sort: "price"
+#
+# Supported keys per model entry:
+#   only: ["Provider"]               # ONLY use these providers
+#   ignore: ["Provider"]             # Never use these providers
+#   order: ["Provider", "Provider"]  # Preferred provider order
+#   sort: ""                         # "price", "throughput", or "latency"
 
 # =============================================================================
 # Terminal Tool Configuration

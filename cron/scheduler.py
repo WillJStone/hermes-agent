@@ -203,7 +203,8 @@ def run_job(job: dict) -> tuple[bool, str, str, Optional[str]]:
         except Exception:
             pass
 
-        _pr = _cfg.get("provider_routing", {})
+        from hermes_cli.config import resolve_provider_routing
+        _pr = resolve_provider_routing(model, _cfg.get("provider_routing", {}))
 
         agent = AIAgent(
             model=model,

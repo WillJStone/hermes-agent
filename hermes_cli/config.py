@@ -61,12 +61,7 @@ DEFAULT_CONFIG = {
     "toolsets": ["hermes-cli"],
     "max_turns": 100,
 
-    "provider_routing": {
-        "only": [],
-        "ignore": [],
-        "order": [],
-        "sort": "",
-    },
+    "provider_routing": {},
 
     "terminal": {
         "backend": "local",
@@ -589,6 +584,16 @@ def _deep_merge(base: dict, override: dict) -> dict:
         else:
             result[key] = value
     return result
+
+
+def resolve_provider_routing(model: str, routing: dict) -> dict:
+    """Resolve per-model provider routing, falling back to 'default', then {}."""
+    if not routing or not isinstance(routing, dict):
+        return {}
+    entry = routing.get(model) or routing.get("default") or {}
+    if not isinstance(entry, dict):
+        return {}
+    return entry
 
 
 def load_config() -> Dict[str, Any]:
